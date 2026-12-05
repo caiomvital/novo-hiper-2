@@ -2,16 +2,14 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Pencil, Trash2, UserPlus } from 'lucide-react';
 import { api } from '../services/api';
 import { sounds } from '../services/sound';
-import { PERSON_LIMITS, PERSON_ROLES, Person, PersonInput, maskCpf, maskPhone } from '../shared/people';
+import { Person, PersonInput } from '../shared/people';
+import { EMPTY_PERSON, PersonFields } from './PersonFields';
 
-const EMPTY: PersonInput = { name: '', cpf: '', phone: '', address: '', role: 'Cliente', notes: '' };
-const FIELD = 'w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50/50 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-700';
-const LABEL = 'block text-xs font-display font-bold text-stone-700 mb-1.5';
 const message = (error: unknown) => (error instanceof Error ? error.message : 'Algo deu errado. Tente novamente.');
 
 export const PeopleView: React.FC = () => {
   const [people, setPeople] = useState<Person[]>([]);
-  const [form, setForm] = useState<PersonInput>(EMPTY);
+  const [form, setForm] = useState<PersonInput>(EMPTY_PERSON);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +24,7 @@ export const PeopleView: React.FC = () => {
   useEffect(() => { void load(); }, [load]);
 
   const set = (field: keyof PersonInput, value: string) => setForm((f) => ({ ...f, [field]: value }));
-  const reset = () => { setForm(EMPTY); setEditingId(null); };
+  const reset = () => { setForm(EMPTY_PERSON); setEditingId(null); };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,34 +64,7 @@ export const PeopleView: React.FC = () => {
           {editingId ? 'Editar cadastro' : 'Novo cadastro'}
         </h3>
         {error && <p role="alert" className="bg-rose-50 border border-rose-200 text-rose-800 text-sm rounded-xl p-3">{error}</p>}
-        <div>
-          <label htmlFor="person-name" className={LABEL}>Nome</label>
-          <input id="person-name" required maxLength={PERSON_LIMITS.name} value={form.name} onChange={(e) => set('name', e.target.value)} className={FIELD} />
-        </div>
-        <div>
-          <label htmlFor="person-role" className={LABEL}>Função</label>
-          <select id="person-role" value={form.role} onChange={(e) => set('role', e.target.value)} className={FIELD}>
-            {PERSON_ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
-          </select>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="person-cpf" className={LABEL}>CPF</label>
-            <input id="person-cpf" inputMode="numeric" placeholder="000.000.000-00" value={form.cpf} onChange={(e) => set('cpf', maskCpf(e.target.value))} className={FIELD} />
-          </div>
-          <div>
-            <label htmlFor="person-phone" className={LABEL}>Telefone com DDD</label>
-            <input id="person-phone" inputMode="tel" placeholder="(81) 99999-9999" value={form.phone} onChange={(e) => set('phone', maskPhone(e.target.value))} className={FIELD} />
-          </div>
-        </div>
-        <div>
-          <label htmlFor="person-address" className={LABEL}>Endereço</label>
-          <input id="person-address" maxLength={PERSON_LIMITS.address} value={form.address} onChange={(e) => set('address', e.target.value)} className={FIELD} />
-        </div>
-        <div>
-          <label htmlFor="person-notes" className={LABEL}>Observações</label>
-          <textarea id="person-notes" rows={3} maxLength={PERSON_LIMITS.notes} value={form.notes} onChange={(e) => set('notes', e.target.value)} className={FIELD} />
-        </div>
+        <PersonFields value={form} onChange={set} />
         <div className="flex gap-2">
           <button id="btn-save-person" type="submit" disabled={saving} className="flex-1 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-sm py-3 cursor-pointer disabled:opacity-70">
             {saving ? 'Salvando…' : editingId ? 'Salvar alterações' : 'Cadastrar'}

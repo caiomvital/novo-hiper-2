@@ -102,6 +102,10 @@ class ApiClient {
     return this.request<Person>(id ? `/people/${encodeURIComponent(id)}` : '/people', { method: id ? 'PUT' : 'POST', body: JSON.stringify(person) });
   }
 
+  async signupPerson(person: PersonInput): Promise<void> {
+    await this.request('/people/signup', { method: 'POST', body: JSON.stringify(person) });
+  }
+
   async deletePerson(id: string): Promise<void> {
     await this.request(`/people/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }

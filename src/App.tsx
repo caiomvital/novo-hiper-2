@@ -490,6 +490,7 @@ export default function App() {
               Cadastre suas plantas com foto, nome, preço e estoque. No jogo, Bernardo cuida dessa mesma loja e leva as encomendas aos moradores. As entregas confirmadas ficam registradas no seu painel.
             </p>
             <div className="flex flex-wrap gap-2 mb-5">
+              <button id="btn-start-people" onClick={() => { setActiveTab('cadastro'); setTimeout(() => document.getElementById('people-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100); }} className="rounded-xl bg-amber-400 text-stone-900 px-4 py-2 text-sm font-bold">📋 Fazer cadastro</button>
               <button id="btn-start-catalog" onClick={handleOpenNewForm} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold">Cadastrar planta</button>
               <button id="btn-start-adventure" onClick={() => setActiveTab('aventura')} className="rounded-xl bg-white/15 px-4 py-2 text-sm font-bold">Jogar Aventura</button>
             </div>

@@ -221,8 +221,8 @@ function enumerateRoutes(app: any): Array<{ method: string; path: string }> {
 }
 
 describe('fronteira pública × privada (TODAS as rotas /api enumeradas)', () => {
-  it('a allowlist pública é exatamente: GET /api/health, POST /api/auth/login, POST /api/auth/logout', () => {
-    expect(PUBLIC_API_ROUTES.map((r) => `${r.method} ${r.path}`).sort()).toEqual(['GET /api/health', 'POST /api/auth/login', 'POST /api/auth/logout']);
+  it('a allowlist pública é exatamente: health, login, logout e o envio do cadastro de visitante', () => {
+    expect(PUBLIC_API_ROUTES.map((r) => `${r.method} ${r.path}`).sort()).toEqual(['GET /api/health', 'POST /api/auth/login', 'POST /api/auth/logout', 'POST /api/people/signup']);
   });
 
   it('anônimo → 401 em TODA rota privada; com sessão nenhuma rota responde 401; públicas respondem sem sessão', async () => {

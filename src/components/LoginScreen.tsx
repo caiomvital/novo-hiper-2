@@ -4,6 +4,7 @@ import { login } from '../services/auth';
 import { sounds } from '../services/sound';
 import { PWAInstallButton } from './PWAInstallButton';
 import { OfflineBanner } from './OfflineBanner';
+import { PublicSignup } from './PublicSignup';
 import { BookPromo } from './BookPromo';
 
 interface LoginScreenProps {
@@ -169,6 +170,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             </div>
           </form>
         </div>
+
+        <PublicSignup />
 
         {/* Botão de Instalar PWA para quem abre a tela inicial */}
         <div className="mt-4 flex justify-center">

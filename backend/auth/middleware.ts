@@ -8,12 +8,14 @@ import { readSessionToken, validateSession } from './sessions';
  *  - GET  /api/health          monitoramento (Docker healthcheck / checagem de disponibilidade)
  *  - POST /api/auth/login      precisa ser acessível sem sessão
  *  - POST /api/auth/logout     idempotente e sem dados: invalida a sessão se houver e limpa o cookie
+ *  - POST /api/people/signup   mini cadastro de visitante: só grava (não lê nada), com limite por IP e teto total
  * (/uploads/* — fotos de plantas — é servido fora de /api e permanece público de propósito.)
  */
 export const PUBLIC_API_ROUTES: ReadonlyArray<{ method: string; path: string }> = [
   { method: 'GET', path: '/api/health' },
   { method: 'POST', path: '/api/auth/login' },
   { method: 'POST', path: '/api/auth/logout' },
+  { method: 'POST', path: '/api/people/signup' },
 ];
 
 const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);

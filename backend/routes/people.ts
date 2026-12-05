@@ -40,16 +40,42 @@ peopleRouter.get('/', async (_req: Request, res: Response) => {
   } catch (error) { fail(res, error); }
 });
 
+async function insertPerson(person: PersonInput): Promise<string> {
+  const db = await getDb();
+  const id = `person_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+  const now = Date.now();
+  await db.run('INSERT INTO people (id, name, cpf, phone, address, role, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    [id, person.name, person.cpf, person.phone, person.address, person.role, person.notes, now, now]);
+  return id;
+}
+
+// Cadastro de visitante (sem login): limite por IP e teto total para o formulário aberto não encher o banco.
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_PER_WINDOW = 10;
+export const MAX_PEOPLE = 500;
+const signups = new Map<string, number[]>();
+
+peopleRouter.post('/signup', async (req: Request, res: Response) => {
+  try {
+    const person = parsePerson(req.body);
+    if (typeof person === 'string') { res.status(400).json({ error: person }); return; }
+    const key = req.ip || 'desconhecido';
+    const recent = (signups.get(key) ?? []).filter((at) => Date.now() - at < WINDOW_MS);
+    if (recent.length >= MAX_PER_WINDOW) { res.status(429).json({ error: 'Muitos cadastros seguidos. Tente mais tarde.' }); return; }
+    signups.set(key, [...recent, Date.now()]);
+    const db = await getDb();
+    if (Number((await db.get('SELECT COUNT(*) AS n FROM people'))?.n) >= MAX_PEOPLE) { res.status(409).json({ error: 'O cadastro está cheio no momento.' }); return; }
+    await insertPerson(person);
+    res.status(201).json({ success: true });
+  } catch (error) { fail(res, error); }
+});
+
 peopleRouter.post('/', async (req: Request, res: Response) => {
   try {
     const person = parsePerson(req.body);
     if (typeof person === 'string') { res.status(400).json({ error: person }); return; }
-    const db = await getDb();
-    const id = `person_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
-    const now = Date.now();
-    await db.run('INSERT INTO people (id, name, cpf, phone, address, role, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [id, person.name, person.cpf, person.phone, person.address, person.role, person.notes, now, now]);
-    res.status(201).json(await db.get(`${SELECT} WHERE id = ?`, id));
+    const id = await insertPerson(person);
+    res.status(201).json(await (await getDb()).get(`${SELECT} WHERE id = ?`, id));
   } catch (error) { fail(res, error); }
 });
 
