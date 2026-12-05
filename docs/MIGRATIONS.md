@@ -46,3 +46,7 @@ Garantias:
 ## Versão 7 — confirmação do primeiro arco
 
 `007_story_acknowledgements.ts` adiciona `story_acknowledgements`, sem alterar estoque, pedidos ou caixa. A confirmação exige a conquista oficial `bairro_vivo` e é idempotente. O retorno à interface anterior deve usar uma imagem com backend compatível com a versão 7; uma imagem com migrations somente até 6 não abre este banco.
+
+## Versão 9 — mini cadastro
+
+`009_people.ts` cria a tabela `people` (cadastro de pessoas da loja), sem ligação com clientes, pedidos ou caixa. Uma imagem com migrations somente até 8 não abre o banco depois dela.

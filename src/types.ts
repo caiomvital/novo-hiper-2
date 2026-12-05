@@ -73,7 +73,7 @@ export interface CustomerOrder {
   deliverable?: boolean;
 }
 
-export type MainTab = 'catalogo' | 'pedidos' | 'entregas' | 'jogo' | 'aventura';
+export type MainTab = 'catalogo' | 'pedidos' | 'entregas' | 'jogo' | 'aventura' | 'cadastro';
 
 export interface SaleRecord {
   id: string;

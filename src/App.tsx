@@ -25,6 +25,7 @@ import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { OrdersView } from './components/OrdersView';
 import { CashRegisterModal } from './components/CashRegisterModal';
 import { LoginScreen } from './components/LoginScreen';
+import { PeopleView } from './components/PeopleView';
 import { BookPromo } from './components/BookPromo';
 import { OfflineBanner } from './components/OfflineBanner';
 import { BackendStatusBanner } from './components/BackendStatusBanner';
@@ -679,6 +680,8 @@ export default function App() {
         )}
 
         {/* Tab 4: 2D Delivery Mini-Game (Bernardo em Olinda) */}
+        {activeTab === 'cadastro' && <PeopleView />}
+
         {activeTab === 'jogo' && (
           <Suspense fallback={<div role="status" className="p-8 text-center text-stone-500">Abrindo as entregas…</div>}>
           <DeliveryGameView

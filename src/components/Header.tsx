@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MainTab } from '../types';
-import { Plus, Leaf, Volume2, VolumeX, Store, MapPinned, ShoppingBag, Coins, LogOut, Rocket } from 'lucide-react';
+import { Plus, Leaf, Volume2, VolumeX, Store, MapPinned, ShoppingBag, Coins, LogOut, Rocket, Users } from 'lucide-react';
 import { sounds } from '../services/sound';
 import { formatPrice } from '../services/storage';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -178,6 +178,20 @@ export const Header: React.FC<HeaderProps> = ({
                 {deliveryCount}
               </span>
             )}
+          </button>
+
+          <button
+            id="tab-btn-people"
+            type="button"
+            onClick={() => handleTab('cadastro')}
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'cadastro'
+                ? 'bg-white text-stone-900 shadow-2xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Users className="w-4 h-4 text-emerald-700 flex-shrink-0" />
+            <span>Cadastro</span>
           </button>
 
           {/* Jogo 2D 🎮 (legado) desativado: foco passou a ser a Aventura (Beta). Código preservado em src/game/. */}

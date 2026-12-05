@@ -30,6 +30,8 @@ export interface WorldStage {
   residentStory?: ResidentStory;
 }
 
+import type { Person, PersonInput } from '../shared/people';
+
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 class ApiClient {
@@ -89,6 +91,19 @@ class ApiClient {
     } catch {
       return false;
     }
+  }
+
+  // --- Mini cadastro ---
+  getPeople(): Promise<Person[]> {
+    return this.request<Person[]>('/people');
+  }
+
+  savePerson(person: PersonInput, id?: string | null): Promise<Person> {
+    return this.request<Person>(id ? `/people/${encodeURIComponent(id)}` : '/people', { method: id ? 'PUT' : 'POST', body: JSON.stringify(person) });
+  }
+
+  async deletePerson(id: string): Promise<void> {
+    await this.request(`/people/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }
 
   // --- Plantas ---
